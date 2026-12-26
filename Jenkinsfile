@@ -1,14 +1,16 @@
-pipeline {
-   agent any
 
-   stages {
-         stage('Checkout') {
-                  step {
-                   echo 'checking out project code'
-                   checkout scm
-}
-}
- stage('Build Docker Image') {
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Checking out project code'
+                checkout scm
+            }
+        }
+
+        stage('Build Docker Image') {
             steps {
                 echo 'Building Docker image'
                 sh 'docker build -t devops-web-app:latest .'
@@ -24,3 +26,4 @@ pipeline {
         }
     }
 }
+
